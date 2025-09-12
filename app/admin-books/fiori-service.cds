@@ -1,5 +1,4 @@
 using { AdminService } from '../../srv/admin-service.cds';
-using { sap.capire.bookshop } from '../../db/schema';
 
 ////////////////////////////////////////////////////////////////////////////
 //
@@ -36,6 +35,10 @@ annotate AdminService.Books with @(UI: {
     },
   ],
   FieldGroup #General: {Data: [
+    {
+      $Type: 'UI.DataField',
+      Value: image,
+    },
     {Value: title},
     {Value: author_ID},
     {Value: genre_ID},
@@ -74,12 +77,12 @@ annotate AdminService.Books.texts with @(UI: {
   ],
   LineItem: [
     {
-      Value: locale,
-      Label: 'Locale'
-    },
-    {
       Value: title,
       Label: 'Title'
+    },
+    {
+      Value: locale,
+      Label: 'Locale'
     },
     {
       Value: descr,
