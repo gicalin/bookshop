@@ -13,5 +13,15 @@ module.exports = class AdminService extends cds.ApplicationService { init() {
     const { ID:id2 } = await SELECT.one.from(Books.drafts).columns('max(ID) as ID')
     req.data.ID = Math.max(id1||0, id2||0) + 1
   })
+
+  this.on(['unboundToastWithParam','unboundToast'], async (req) => {
+    req.notify('unbound toast')
+  })
+
+  this.on(['boundToastWithParam','boundToast'], 'Books', async (req) => {
+    req.notify('bound toast')
+  });
+
   return super.init()
-}}
+}
+}

@@ -6,6 +6,52 @@ using { AdminService } from '../../srv/admin-service.cds';
 //
 
 annotate AdminService.Books with @(UI: {
+  LineItem: [
+    {
+      $Type: 'UI.DataFieldForAction',
+      Action: 'AdminService.EntityContainer/unboundToast',
+      Label: 'Unbound',
+    },
+    {
+      $Type: 'UI.DataFieldForAction',
+      Action: 'AdminService.EntityContainer/unboundToastWithParam',
+      Label: 'Unbound + Param',
+    },
+    {
+      $Type: 'UI.DataFieldForAction',
+      Action: 'AdminService.boundToast',
+      Label: 'Bound',
+    },
+    {
+      $Type: 'UI.DataFieldForAction',
+      Action: 'AdminService.boundToastWithParam',
+      Label: 'Bound + Param',
+    },
+    {
+      Value: title,
+      Label: 'Title'
+    },
+    {
+      Value: genre,
+      Label: 'Genre'
+    },
+    {
+      Value: author.name,
+      Label: 'Author'
+    },
+    {
+      Value: stock,
+      Label: 'Stock'
+    },
+    {
+      Value: price,
+      Label: 'Price'
+    },
+    {
+      Value: currency.code,
+      Label: 'Currency'
+    },
+  ],
   HeaderInfo       : {
     TypeName      : '{i18n>Book}',
     TypeNamePlural: '{i18n>Books}',
