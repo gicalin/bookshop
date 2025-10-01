@@ -1,8 +1,16 @@
 # Getting Started
 
-Welcome to your new project.
+1. In a terminal: `cds watch mtx/sidecar`
+2. In a second terminal: 
+```
+cds subscribe t1 --to http://localhost:4005 -u yves:
+cds watch --profile local-multitenancy
+```
+3. Use `alice:` to log in into http://localhost:4004/#Books-manage
 
-It contains these folders and files, following our recommended project layout:
+## Learn More
+
+The project contains these folders and files:
 
 File or Folder | Purpose
 ---------|----------
@@ -10,16 +18,7 @@ File or Folder | Purpose
 `db/` | your domain models and data go here
 `srv/` | your service models and code go here
 `package.json` | project metadata and configuration
-`readme.md` | this getting started guide
+`README.md` | this getting started guide
 
-
-## Next Steps
-
-- Open a new terminal and run `cds watch`
-- (in VS Code simply choose _**Terminal** > Run Task > cds watch_)
-- Start adding content, for example, a [db/schema.cds](db/schema.cds).
-
-
-## Learn More
 
 Learn more at https://cap.cloud.sap/docs/get-started/.
